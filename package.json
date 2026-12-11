@@ -48,7 +48,7 @@
   "sideEffects": false,
   "scripts": {
     "build": "node build.mjs",
-    "test": "node build.mjs && node --test test/",
+    "test": "node build.mjs && node --test test/*.test.mjs",
     "prepublishOnly": "npm test"
   },
   "publishConfig": {
