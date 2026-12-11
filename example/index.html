@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nabd web push example</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 560px; margin: 40px auto; padding: 0 20px; }
+    input, button { font: inherit; padding: 8px 12px; margin: 4px 0; }
+    input { width: 100%; box-sizing: border-box; }
+    #log { background: #f5f6f8; padding: 12px; white-space: pre-wrap; min-height: 3em; }
+  </style>
+</head>
+<body>
+  <h1>Nabd web push example</h1>
+  <p>App ID (from the dashboard at trynabd.com):</p>
+  <input id="app" placeholder="YOUR-APP-ID">
+  <p>
+    <button id="start">Start</button>
+    <button id="sub">Allow notifications</button>
+    <button id="login">Log in as «demo-user»</button>
+    <button id="unsub">Stop notifications</button>
+  </p>
+  <div id="log"></div>
+
+  <script type="module">
+    import Nabd from '../dist/nabd.mjs'
+    const $ = (id) => document.getElementById(id)
+    const log = (m) => ($('log').textContent += m + '\n')
+    $('app').value = localStorage.getItem('example:app') || ''
+    log('supported: ' + Nabd.isSupported() + ', permission: ' + Nabd.permission())
+
+    $('start').onclick = async () => {
+      localStorage.setItem('example:app', $('app').value.trim())
+      const ok = await Nabd.init({ appId: $('app').value.trim(), serviceWorker: './nabd-sw.js', scope: './' })
+      log('init: subscribed = ' + ok)
+    }
+    $('sub').onclick = async () => log('subscribe: ' + (await Nabd.subscribe()))
+    $('login').onclick = async () => {
+      // identity verification is on by default: pass the token your server signs as the 2nd argument
+      try { await Nabd.login('demo-user'); log('login: sent') } catch (e) { log('login: ' + e.message) }
+    }
+    $('unsub').onclick = async () => log('unsubscribe: ' + (await Nabd.unsubscribe()))
+  </script>
+</body>
+</html>

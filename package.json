@@ -1,0 +1,57 @@
+{
+  "name": "@trynabd/web",
+  "version": "1.0.0",
+  "description": "Web push notifications with Nabd: subscribe a browser, link it to your user, tags, delivery and open receipts.",
+  "license": "MIT",
+  "author": "Arayya Media Group <info@arayya.net>",
+  "homepage": "https://trynabd.com/docs/web",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arayyamedia/nabd-web.git"
+  },
+  "bugs": {
+    "url": "https://github.com/arayyamedia/nabd-web/issues"
+  },
+  "keywords": [
+    "push",
+    "push-notifications",
+    "web-push",
+    "notifications",
+    "service-worker",
+    "nabd"
+  ],
+  "type": "module",
+  "main": "./dist/nabd.cjs",
+  "module": "./dist/nabd.mjs",
+  "types": "./dist/nabd.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/nabd.d.ts",
+        "default": "./dist/nabd.mjs"
+      },
+      "require": {
+        "types": "./dist/nabd.d.cts",
+        "default": "./dist/nabd.cjs"
+      }
+    },
+    "./sw.js": "./dist/sw.js",
+    "./nabd.js": "./dist/nabd.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test test/",
+    "prepublishOnly": "npm test"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
