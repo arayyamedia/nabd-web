@@ -24,7 +24,17 @@ jobs:
         run: |
           v=$(node -p "require('./package.json').version")
           [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME but package.json says $v"; exit 1; }
-      - run: npm test
-      - run: npm publish --provenance --access public
+      - name: Already on npm? (then this tag has nothing to publish)
+        id: have
+        run: |
+          n=$(node -p "require('./package.json').name"); v=$(node -p "require('./package.json').version")
+          if npm view "$n@$v" version >/dev/null 2>&1; then
+            echo "$n $v is already on npm: nothing to publish."
+            echo "already=1" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.have.outputs.already != '1'
+        run: npm test
+      - if: steps.have.outputs.already != '1'
+        run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
