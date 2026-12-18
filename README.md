@@ -15,7 +15,7 @@ Works in Chrome, Edge, Firefox, Opera, Samsung Internet and Safari 16.4+ (on iPh
 3. Create a REST API key in the dashboard (**API keys**), then send:
 
 ```bash
-curl -X POST https://push.arayya.net/v1/apps/YOUR-APP-ID/messages \
+curl -X POST https://push.trynabd.com/v1/apps/YOUR-APP-ID/messages \
   -H "Authorization: Key nbk_YOUR_KEY" -H "content-type: application/json" \
   -d '{"target":{"all":true},"title":{"en":"Hello"},"body":{"en":"My first push from Nabd"}}'
 ```
@@ -31,7 +31,7 @@ npm install @trynabd/web
 Or without a build step:
 
 ```html
-<script src="https://push.arayya.net/sdk/web/v1/nabd.js"></script>
+<script src="https://push.trynabd.com/sdk/web/v1/nabd.js"></script>
 ```
 
 ## 2. The service worker (once per site)
@@ -39,7 +39,7 @@ Or without a build step:
 Your site serves one file at its root, `/nabd-sw.js`. Either copy `node_modules/@trynabd/web/dist/sw.js` there, or make it this one line:
 
 ```js
-importScripts('https://push.arayya.net/sdk/web/v1/sw.js')
+importScripts('https://push.trynabd.com/sdk/web/v1/sw.js')
 ```
 
 A site that already has a service worker adds that same line to it and passes its path to `init`.

@@ -1,12 +1,12 @@
 /*
  * نبض (Nabd) service worker v1 — imported by the site's own /nabd-sw.js:
- *   importScripts('https://push.arayya.net/sdk/web/v1/sw.js')
+ *   importScripts('https://push.trynabd.com/sdk/web/v1/sw.js')
  * Shows each push, reports "delivered" and "opened" to Nabd, and opens the push's link on a click.
  * A site that has its own service worker adds that same importScripts line to it instead.
  */
 ;(function () {
   'use strict'
-  var API = (self.NABD_API || 'https://push.arayya.net').replace(/\/+$/, '')
+  var API = (self.NABD_API || 'https://push.trynabd.com').replace(/\/+$/, '')
 
   function receipt(n, e) {
     if (!n || !n.r || !n.a) return Promise.resolve()

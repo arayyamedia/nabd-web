@@ -1,5 +1,5 @@
 // Builds dist/ from the hosted SDK files (dashboard/public/sdk/web/v1), so the script served at
-// https://push.arayya.net/sdk/web/v1/nabd.js and this npm package are always the same code.
+// https://push.trynabd.com/sdk/web/v1/nabd.js and this npm package are always the same code.
 //   dist/nabd.js   the hosted file as is (a <script> tag sets window.Nabd)
 //   dist/nabd.mjs  ES module: import Nabd from '@trynabd/web'   (no global is set)
 //   dist/nabd.cjs  CommonJS: const Nabd = require('@trynabd/web')

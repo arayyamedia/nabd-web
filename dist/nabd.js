@@ -1,13 +1,13 @@
 /*
- * نبض (Nabd) browser SDK v1 — https://push.arayya.net/sdk/web/v1/nabd.js
+ * نبض (Nabd) browser SDK v1 — https://push.trynabd.com/sdk/web/v1/nabd.js
  * Chrome, Edge, Firefox, Opera, Samsung Internet, Safari 16.4+ (on iPhone: only for a site added to the Home Screen).
  *
- *   <script src="https://push.arayya.net/sdk/web/v1/nabd.js"></script>
+ *   <script src="https://push.trynabd.com/sdk/web/v1/nabd.js"></script>
  *   <script>Nabd.init({ appId: 'YOUR-APP-ID' })</script>
  *   button.onclick = () => Nabd.subscribe()          // ask from a click (Safari and Firefox require it)
  *
  * The site also serves ONE file at its root, /nabd-sw.js, containing a single line:
- *   importScripts('https://push.arayya.net/sdk/web/v1/sw.js')
+ *   importScripts('https://push.trynabd.com/sdk/web/v1/sw.js')
  *
  * Nothing here uses cookies. The browser's credential (device id + secret) lives in localStorage of the site.
  */
@@ -239,7 +239,7 @@
   var Nabd = {
     version: VERSION,
 
-    /** init({ appId, serviceWorker = '/nabd-sw.js', scope = '/', lang, api = 'https://push.arayya.net' }) */
+    /** init({ appId, serviceWorker = '/nabd-sw.js', scope = '/', lang, api = 'https://push.trynabd.com' }) */
     init: function (o) {
       if (!o || !o.appId) throw new Error('Nabd.init needs { appId }.')
       cfg = {
@@ -247,7 +247,7 @@
         serviceWorker: o.serviceWorker || '/nabd-sw.js',
         scope: o.scope || '/',
         lang: o.lang || null,
-        api: (o.api || 'https://push.arayya.net').replace(/\/+$/, ''),
+        api: (o.api || 'https://push.trynabd.com').replace(/\/+$/, ''),
       }
       ready = serial(function () {
         return sync().catch(function (e) {

@@ -1,6 +1,6 @@
 {
   "name": "@trynabd/web",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Web push notifications with Nabd: subscribe a browser, link it to your user, tags, delivery and open receipts.",
   "license": "MIT",
   "author": "Arayya Media Group <info@arayya.net>",

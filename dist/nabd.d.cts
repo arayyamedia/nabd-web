@@ -8,7 +8,7 @@ interface NabdInitOptions {
   scope?: string
   /** 'ar' or 'en'. Default: the page's lang, then the browser's language. */
   lang?: 'ar' | 'en'
-  /** Nabd API address. Default 'https://push.arayya.net'. */
+  /** Nabd API address. Default 'https://push.trynabd.com'. */
   api?: string
 }
 
